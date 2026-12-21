@@ -30,6 +30,9 @@
     html {
       background-color: #0E0E10;
       overflow-x: clip;
+      color-scheme: dark;
+      scrollbar-width: thin;
+      scrollbar-color: #3a3a3a #0E0E10;
     }
 
     body {
@@ -1995,7 +1998,7 @@
           <div class="ui-block">
             <h3 class="ui-create-title ui-title-orange reveal">Create a feature</h3>
             <p class="ui-create-desc ui-desc-regular reveal">Add names: one the system uses, one admins see</p>
-            <img src="src/c.jpg" alt="Create a feature screen" class="ui-create-img ui-img-static reveal delay-1" onerror="this.src='src/c.png'" decoding="async" />
+            <img src="src/c.png" alt="Create a feature screen" class="ui-create-img ui-img-static reveal delay-1" onerror="this.src='src/c.png'" decoding="async" />
           </div>
 
           <!-- 2 & 3. Roles dual screens -->
@@ -2201,7 +2204,8 @@
           pageCanvas.style.zoom = '';
           return;
         }
-        const scale = Math.min(window.innerWidth / CANVAS_WIDTH, 1);
+        const viewportW = document.documentElement.clientWidth;
+        const scale = Math.min(viewportW / CANVAS_WIDTH, 1);
         pageCanvas.style.zoom = scale === 1 ? '' : String(scale);
       }
 
